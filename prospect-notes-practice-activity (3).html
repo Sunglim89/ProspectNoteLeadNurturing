@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prospect Notes Practice — Jordan Reed</title>
+<style>
+:root{
+  /* Funnel tokens — sampled from the supplied screenshots */
+  --fn-magenta:#D100D1;
+  --fn-magenta-logo:#FD00FD;
+  --fn-navy:#3336AC;
+  --fn-topbar:#2C2C2C;
+  --fn-topbar-div:#454545;
+  --fn-search:#3E3E42;
+  --fn-canvas:#F9F9F9;
+  --fn-border:#E4E3E8;
+  --fn-divider:#ECECED;
+  --fn-text:#3C3A49;
+  --fn-name:#1B2A31;
+  --fn-muted:#807F88;
+  --fn-link:#5E5C68;
+  --fn-hdr:#5E5C68;
+  --fn-green:#14BD6E;
+  --fn-navactive:#F6F4F6;
+  --fn-chip:#F1F1F4;
+  --fn-font:"Nunito Sans","Segoe UI","Segoe UI Variable Text",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  /* Cortland tokens — the practice overlay only */
+  --ct-navy:#002D72;
+  --ct-warm:#EFEEE9;
+  --ct-olive:#8C9440;
+  --ct-line:#D9D7D1;
+  --ct-ink:#1F2430;
+  --ct-font:"Poppins","Segoe UI Semibold","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--fn-canvas);color:var(--fn-text);
+  font-family:var(--fn-font);font-size:13px;
+  -webkit-font-smoothing:antialiased;overflow:hidden;
+}
+button{font-family:inherit}
+:focus-visible{outline:2px solid #0F62FE;outline-offset:1px}
+
+/* ============ APP SHELL ============ */
+.shell{display:flex;flex-direction:column;height:100vh}
+
+/* ---- Top bar ---- */
+.fn-top{height:50px;flex:0 0 50px;background:var(--fn-topbar);display:flex;align-items:center;color:#fff}
+.fn-top-logo{width:190px;flex:0 0 190px;display:flex;align-items:center;padding-left:22px;height:100%;border-right:1px solid var(--fn-topbar-div)}
+.fn-top-logo img{height:20px;display:block}
+.fn-search{position:relative;margin-left:18px}
+.fn-search input{
+  width:265px;height:31px;border-radius:3px;border:0;background:var(--fn-search);
+  color:#fff;font-size:12.5px;font-family:inherit;padding:0 32px 0 11px;
+}
+.fn-search input::placeholder{color:#B4B4BA}
+.fn-search svg{position:absolute;right:9px;top:8px;pointer-events:none}
+.fn-addcontact{
+  margin-left:14px;height:31px;display:inline-flex;align-items:center;gap:7px;
+  background:transparent;border:1px solid #6F6F75;border-radius:3px;color:#fff;
+  font-size:12.5px;font-weight:700;padding:0 12px;cursor:default;
+}
+.fn-top-right{margin-left:auto;display:flex;align-items:center;height:100%}
+.fn-icon-cell{height:100%;display:flex;align-items:center;padding:0 20px;border-left:1px solid var(--fn-topbar-div);position:relative}
+.fn-badge{
+  position:absolute;top:9px;right:11px;background:var(--fn-magenta);color:#fff;
+  font-size:9px;font-weight:700;line-height:1;border-radius:9px;padding:3px 5px;min-width:15px;text-align:center;
+}
+.fn-user{display:flex;align-items:center;gap:9px;padding:0 20px 0 18px;border-left:1px solid var(--fn-topbar-div);height:100%}
+.fn-avatar{width:28px;height:28px;border-radius:50%;background:#5BC8DE;color:#12333A;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.fn-user span{font-size:12.5px;font-weight:600}
+
+/* ---- Body row ---- */
+.fn-body{flex:1 1 auto;display:flex;min-height:0}
+
+/* ---- Left nav ---- */
+.fn-nav{
+  width:190px;flex:0 0 190px;background:#fff;border-right:1px solid var(--fn-border);
+  display:flex;flex-direction:column;overflow-y:auto;
+}
+.fn-nav-item{display:flex;align-items:center;height:49px;padding:0 10px 0 6px;gap:8px;color:var(--fn-text);font-size:13px}
+.fn-nav-item .car{width:9px;flex:0 0 9px;display:flex;justify-content:center}
+.fn-nav-item .ico{width:20px;flex:0 0 20px;display:flex;justify-content:center}
+.fn-nav-item.active{background:var(--fn-navactive);font-weight:700;color:var(--fn-name)}
+.fn-sub{padding:2px 0 6px 0}
+.fn-sub a{display:block;padding:7px 10px 7px 43px;font-size:12.5px;color:var(--fn-text);text-decoration:none}
+.fn-sub a.on{color:var(--fn-magenta);font-weight:700}
+.fn-nav-foot{margin-top:auto;border-top:1px solid var(--fn-border)}
+
+/* ---- Funnel canvas ---- */
+.fn-main{flex:1 1 auto;min-width:0;overflow-y:auto;background:var(--fn-canvas);position:relative}
+.fn-optionsrow{display:flex;justify-content:flex-end;padding:0}
+.fn-options{
+  background:#fff;border:1px solid var(--fn-border);border-top:0;border-right:0;
+  border-radius:0 0 0 3px;padding:9px 18px;font-size:13px;color:var(--fn-text);cursor:default;
+}
+.fn-grid{display:flex;gap:20px;padding:6px 18px 26px 18px;align-items:flex-start}
+
+/* ---- Cards ---- */
+.card{background:#fff;border:1px solid var(--fn-border);border-radius:3px}
+
+/* ---- Guest card left column ---- */
+.gc-left{width:358px;flex:0 0 358px;padding:22px 22px 24px}
+.gc-btns{display:flex;gap:10px}
+.gc-btn{flex:1;height:34px;border:0;border-radius:2px;color:#fff;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:default}
+.gc-btn.msg{background:var(--fn-magenta)}
+.gc-btn.call{background:var(--fn-navy)}
+.gc-name{display:flex;align-items:center;justify-content:space-between;margin-top:19px}
+.gc-name h1{margin:0;font-size:16px;font-weight:700;color:var(--fn-name)}
+.gc-contact{margin-top:12px;line-height:2}
+.gc-contact .lbl{color:var(--fn-muted);font-size:13px}
+.gc-contact a{color:var(--fn-link);text-decoration:underline;font-size:13px}
+.gc-rule{height:1px;background:var(--fn-divider);margin:16px 0}
+.gc-addppl{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--fn-magenta);font-size:13.5px;font-weight:700}
+.gc-temp{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--fn-text)}
+.gc-h{font-size:15px;color:var(--fn-text);margin:0 0 9px;font-weight:400}
+
+/* ---- Prospect Notes (the workspace) ---- */
+.notes-wrap{margin-top:2px}
+#notes{
+  width:100%;height:268px;resize:vertical;display:block;
+  border:1px solid var(--fn-border);border-radius:2px;background:#fff;
+  padding:9px 11px;font-family:inherit;font-size:13px;line-height:1.62;color:var(--fn-text);
+}
+#notes::placeholder{color:#A5A4AB}
+#notes:focus{outline:1px solid #B9B8C0;outline-offset:-1px}
+#notes[readonly]{background:#FBFBFC;color:#4A4856}
+.notes-foot{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:9px;min-height:28px}
+.notes-status{font-size:12px;color:var(--fn-muted);margin-right:auto}
+#saveNotes{
+  background:var(--fn-magenta);color:#fff;border:0;border-radius:2px;
+  height:28px;padding:0 18px;font-size:12.5px;font-weight:700;cursor:pointer;
+}
+#saveNotes:disabled{background:#E4E3E8;color:#9B9AA2;cursor:default}
+.saved-flag{display:none;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--fn-green)}
+.saved-flag.on{display:flex}
+
+/* ---- Preferences / Marketing ---- */
+.pref-row{display:flex;align-items:center;gap:7px;padding:5px 0;font-size:13px;flex-wrap:nowrap}
+.pref-row .k{color:var(--fn-text)}
+.pref-row .v{color:var(--fn-text)}
+.chip{background:var(--fn-chip);border-radius:2px;padding:3px 7px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px}
+.chip .x{color:var(--fn-muted);font-size:12px}
+.pref-row .end{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--fn-muted)}
+.set{border-bottom:1px dotted #A5A4AB}
+
+/* ---- Right column ---- */
+.gc-right{flex:1 1 auto;min-width:0}
+.act-cards{display:flex;gap:20px}
+.act-card{flex:1;min-width:0;height:64px;display:flex;align-items:center;gap:13px;padding:0 16px;font-size:16px;color:#494949;white-space:nowrap}
+.act-card .ic{position:relative;flex:0 0 26px}
+.plusbadge{position:absolute;top:-6px;right:-7px;width:13px;height:13px;border-radius:50%;background:var(--fn-magenta);display:flex;align-items:center;justify-content:center}
+.comm-card{margin-top:18px;border:0;background:transparent}
+.tabstrip{background:#F3F3F4;border:1px solid var(--fn-border);border-bottom:0;border-radius:3px 3px 0 0;display:flex;align-items:flex-end;padding:8px 8px 0 8px;gap:2px}
+.tab{background:#fff;border:1px solid var(--fn-border);border-bottom:1px solid #fff;border-radius:3px 3px 0 0;padding:9px 16px;font-size:13.5px;color:var(--fn-text);position:relative;top:1px}
+.tabplus{padding:9px 12px;color:var(--fn-muted);font-size:16px}
+.comm-body{background:#fff;border:1px solid var(--fn-border);border-radius:0 0 3px 3px;padding:0 0 6px}
+.sec{padding:16px 18px 0}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec-head h2{margin:0;font-size:15px;font-weight:400;color:var(--fn-text)}
+.va-pill{border:1px solid var(--fn-border);border-radius:14px;padding:4px 12px;font-size:11.5px;color:#B9B8C0}
+.tbl{width:100%}
+.trow{display:grid;gap:10px;align-items:start;padding:11px 0;border-top:1px solid var(--fn-divider)}
+.thead{display:grid;gap:10px;padding:0 0 9px;font-size:12px;color:var(--fn-hdr)}
+.thead>div,.trow>div{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.g-over{grid-template-columns:44px 1fr .95fr .78fr .74fr}
+.g-task{grid-template-columns:44px 1fr .82fr 1.55fr 58px}
+.g-tour{grid-template-columns:44px .95fr 1.05fr 1.9fr 22px}
+.ini{width:26px;height:26px;border-radius:50%;background:#5BC8DE;color:#12333A;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.agentcell{display:flex;align-items:center;gap:5px}
+.status-toured{color:var(--fn-green);font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.tour-type{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--fn-text)}
+.tour-out{display:flex;align-items:flex-start;gap:8px;margin-top:6px}
+.tour-sub{color:var(--fn-muted);font-size:12px;margin-top:6px;margin-left:26px}
+.rowacts{display:flex;align-items:center;gap:8px;justify-content:flex-end;color:var(--fn-muted)}
+.circbtn{width:26px;height:26px;border:1px solid #B9B8C0;border-radius:3px;display:flex;align-items:center;justify-content:center}
+
+/* ============ PRACTICE FLOATING WINDOW (Cortland — not Funnel) ============ */
+.pa-fab{
+  position:fixed;right:22px;bottom:22px;z-index:40;
+  display:flex;align-items:center;gap:11px;
+  background:var(--ct-navy);color:#fff;border:0;border-radius:26px;
+  padding:13px 21px 13px 17px;font-family:var(--ct-font);font-size:14px;font-weight:600;
+  box-shadow:0 6px 20px rgba(0,45,114,.32);cursor:pointer;
+  transition:opacity .18s ease, transform .18s ease;
+}
+.pa-fab:hover{background:#013A8F}
+.pa-fab.gone{opacity:0;transform:scale(.94);pointer-events:none}
+.pa-fab-txt{text-align:left;line-height:1.25}
+.pa-fab-sub{display:block;font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#C7D9F2;margin-top:2px}
+.pa-fab.cue{animation:paPulse 2.4s ease-in-out infinite}
+@keyframes paPulse{
+  0%,100%{box-shadow:0 6px 20px rgba(0,45,114,.32), 0 0 0 0 rgba(140,148,64,.55)}
+  50%    {box-shadow:0 6px 20px rgba(0,45,114,.32), 0 0 0 11px rgba(140,148,64,0)}
+}
+
+/* the floating window */
+.pa-win{
+  position:fixed;z-index:60;left:0;top:0;width:640px;height:560px;
+  background:#fff;border:1px solid #C9CEDA;border-radius:6px;
+  box-shadow:0 18px 46px rgba(10,20,40,.26);
+  display:flex;flex-direction:column;overflow:hidden;
+  font-family:var(--ct-font);color:var(--ct-ink);
+  opacity:0;transform:scale(.965) translateY(6px);visibility:hidden;pointer-events:none;
+  transition:opacity .19s ease, transform .19s cubic-bezier(.2,.8,.3,1), visibility .19s;
+}
+.pa-win.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+.pa-win.dragging{transition:none;box-shadow:0 24px 60px rgba(10,20,40,.34)}
+
+.pa-head{
+  background:var(--ct-navy);color:#fff;padding:15px 16px 16px 22px;
+  display:flex;align-items:flex-start;gap:16px;cursor:grab;
+  user-select:none;touch-action:none;flex:0 0 auto;
+}
+.pa-head:active{cursor:grabbing}
+.pa-headtext{min-width:0}
+.pa-eyebrow{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:#A9C0E4;font-weight:600}
+.pa-head h2{margin:4px 0 0;font-size:17.5px;font-weight:600;line-height:1.3}
+.pa-helper{margin:9px 0 0;font-size:12.5px;line-height:1.5;color:#CBDCF3;max-width:52ch}
+.pa-close{margin-left:auto;background:transparent;border:0;color:#fff;cursor:pointer;padding:5px;border-radius:3px;line-height:0;flex:0 0 auto}
+.pa-close:hover{background:rgba(255,255,255,.16)}
+
+.pa-steps{display:flex;align-items:center;gap:20px;padding:9px 22px;background:#F7F7F4;border-bottom:1px solid var(--ct-line);flex-wrap:wrap;flex:0 0 auto}
+.pa-step{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#9A9E92}
+.pa-step i{
+  font-style:normal;width:17px;height:17px;border-radius:50%;flex:0 0 17px;
+  background:#E2E1DA;color:#8A8E82;font-size:10px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.pa-step.on{color:var(--ct-navy);font-weight:600}
+.pa-step.on i{background:var(--ct-navy);color:#fff}
+.pa-step.done i{background:var(--ct-olive);color:#fff}
+.pa-step.done{color:#6B7280}
+.pa-body{flex:1 1 auto;overflow-y:auto;padding:18px 22px 20px}
+.pa-body h3{margin:0 0 14px;font-size:15.5px;font-weight:600;line-height:1.45;color:var(--ct-navy)}
+.pa-summary{background:var(--ct-warm);border-left:3px solid var(--ct-olive);padding:15px 18px;border-radius:2px;font-size:14.5px;line-height:1.68;margin:0 0 4px}
+.pa-instruct{margin:0 0 16px}
+.pa-instruct .n{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--ct-navy);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.pa-instruct p{margin:0;font-size:15px;font-weight:600;line-height:1.45;color:var(--ct-navy)}
+.pa-divider{height:1px;background:var(--ct-line);margin:18px 0 14px}
+.pa-guide{background:#F7F8FA;border:1px solid #E6E9EF;border-radius:3px;padding:11px 14px;font-size:12.5px;line-height:1.5;color:#6B7280;margin-top:16px}
+.pa-sub{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:600;color:#6B7280;margin:0 0 10px}
+.pa-list{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.5;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 24px}
+.pa-list li{position:relative;padding:5px 0 5px 17px}
+.pa-list li:before{content:"";position:absolute;left:0;top:14px;width:5px;height:5px;border-radius:50%;background:var(--ct-olive)}
+.pa-note{font-size:12.5px;color:#6B7280;line-height:1.55;margin-top:18px}
+.pa-check{display:flex;gap:11px;align-items:flex-start;padding:9px 0;font-size:14px;line-height:1.45;cursor:pointer}
+.pa-check input{margin:2px 0 0;width:16px;height:16px;accent-color:var(--ct-navy);flex:0 0 16px}
+.pa-example{background:var(--ct-warm);border-radius:3px;padding:17px 19px;margin-top:6px}
+.pa-example ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.7}
+.pa-example li{padding:2px 0 2px 16px;position:relative}
+.pa-example li:before{content:"•";position:absolute;left:0;color:var(--ct-navy)}
+.pa-hint{background:#F4F6FA;border:1px solid #DCE3EE;border-radius:3px;padding:13px 15px;font-size:13px;line-height:1.6;color:#334155;margin-top:16px}
+.pa-saved{display:flex;align-items:center;gap:9px;background:#EDF7F0;border:1px solid #C7E7D3;border-radius:3px;padding:10px 13px;font-size:13px;font-weight:600;color:#116B3F;margin-bottom:18px}
+
+.pa-foot{
+  padding:12px 20px 12px 22px;border-top:1px solid var(--ct-line);background:#FCFCFB;
+  display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;flex:0 0 auto;
+}
+.pa-foothint{margin-right:auto;font-size:12px;color:#7B8291;line-height:1.4;max-width:60%}
+.btn{border:0;border-radius:3px;padding:10px 18px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:var(--ct-font)}
+.btn-primary{background:var(--ct-navy);color:#fff}
+.btn-primary:hover{background:#013A8F}
+.btn-ghost{background:#fff;color:var(--ct-navy);border:1px solid var(--ct-navy)}
+.btn-ghost:hover{background:#F2F5FA}
+
+/* resize handles — four corners plus all four edges */
+.pa-rz{position:absolute;z-index:3;touch-action:none}
+.pa-rz.n {top:0;left:14px;right:14px;height:6px;cursor:ns-resize}
+.pa-rz.s {bottom:0;left:14px;right:14px;height:6px;cursor:ns-resize}
+.pa-rz.w {left:0;top:14px;bottom:14px;width:6px;cursor:ew-resize}
+.pa-rz.e {right:0;top:14px;bottom:14px;width:6px;cursor:ew-resize}
+.pa-rz.nw{left:0;top:0;width:14px;height:14px;cursor:nwse-resize}
+.pa-rz.ne{right:0;top:0;width:14px;height:14px;cursor:nesw-resize}
+.pa-rz.sw{left:0;bottom:0;width:14px;height:14px;cursor:nesw-resize}
+.pa-rz.se{
+  right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;
+  background:linear-gradient(135deg,transparent 0 55%,#B6BDCB 55% 63%,transparent 63% 72%,#B6BDCB 72% 80%,transparent 80%);
+}
+
+/* review-mode tag inside the step row */
+.pa-reviewtag{
+  display:inline-flex;align-items:center;gap:6px;background:var(--ct-navy);color:#fff;
+  font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 10px;border-radius:11px;
+}
+.pa-reviewwho{font-size:12px;color:#6B7280}
+
+/* scenario navigator — only visible in Review Mode */
+.pa-nav{
+  position:fixed;left:22px;bottom:22px;z-index:70;width:238px;
+  background:#fff;border:1px solid #C9CEDA;border-radius:6px;
+  box-shadow:0 12px 30px rgba(10,20,40,.20);
+  font-family:var(--ct-font);padding:12px;
+}
+.pa-nav-head{
+  font-size:10.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ct-navy);margin:0 0 9px 2px;
+}
+.pa-nav-btn{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+  background:#fff;border:1px solid var(--ct-line);border-radius:3px;
+  padding:9px 11px;margin-bottom:6px;font-family:inherit;font-size:13px;
+  color:var(--ct-ink);cursor:pointer;
+}
+.pa-nav-btn b{
+  width:18px;height:18px;border-radius:50%;background:#E2E1DA;color:#8A8E82;
+  font-size:10px;display:flex;align-items:center;justify-content:center;flex:0 0 18px;
+}
+.pa-nav-btn:hover{background:#F7F8FA}
+.pa-nav-btn.on{border-color:var(--ct-navy);background:#F2F5FA;font-weight:600;color:var(--ct-navy)}
+.pa-nav-btn.on b{background:var(--ct-navy);color:#fff}
+.pa-nav-restart{
+  width:100%;background:transparent;border:0;padding:7px 2px 2px;
+  font-family:inherit;font-size:12px;color:#7B8291;cursor:pointer;text-align:left;
+}
+.pa-nav-restart:hover{color:var(--ct-navy);text-decoration:underline}
+
+@media (prefers-reduced-motion: reduce){
+  .pa-win{transition:none}
+  .pa-fab.cue{animation:none}
+}
+.sim{pointer-events:none}
+.hide{display:none !important}
+
+@media (max-width:1380px){
+  .fn-search input{width:200px}
+}
+/* 1366x768 at 125% Windows scaling lands near 1093px wide — keep the desktop
+   Funnel composition intact, just tighten the gutters */
+@media (max-width:1160px){
+  .fn-grid{gap:14px;padding:6px 12px 22px 12px}
+  .gc-left{width:322px;flex:0 0 322px;padding:17px 17px 19px}
+  .act-cards{gap:12px}
+  .act-card{font-size:14px;padding:0 12px;gap:10px}
+  .fn-search input{width:150px}
+  .fn-nav{width:172px;flex:0 0 172px}
+  .fn-top-logo{width:172px;flex:0 0 172px;padding-left:16px}
+}
+@media (max-width:860px){
+  .fn-grid{flex-wrap:wrap}
+  .gc-left{width:100%;flex:1 1 100%}
+  .gc-right{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ================= FUNNEL TOP BAR ================= -->
+  <header class="fn-top">
+    <div class="fn-top-logo"><img id="logo" alt="Funnel"></div>
+    <div class="fn-search">
+      <input type="text" placeholder="Search contact information" aria-label="Search contact information">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B4B4BA" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    </div>
+    <button class="fn-addcontact" tabindex="-1">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><circle cx="9" cy="7.5" r="3.7"/><path d="M2.2 19.5c0-3.5 3-5.6 6.8-5.6 1.5 0 2.9.3 4 .9v4.7z"/><path d="M17.6 12.4h1.6v2.4h2.4v1.6h-2.4v2.4h-1.6v-2.4h-2.4v-1.6h2.4z"/></svg>
+      Add Contact
+    </button>
+    <div class="fn-top-right">
+      <div class="fn-icon-cell">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.6a1.5 1.5 0 0 1 1.5 1.5v.5A6 6 0 0 1 18 10.4v3.4l1.6 2.6H4.4L6 13.8v-3.4a6 6 0 0 1 4.5-5.8v-.5A1.5 1.5 0 0 1 12 2.6z"/><path d="M9.8 18.2h4.4a2.2 2.2 0 0 1-4.4 0z"/></svg>
+        <span class="fn-badge">9</span>
+      </div>
+      <div class="fn-icon-cell">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M3.2 5.4A1.8 1.8 0 0 1 5 3.6h14a1.8 1.8 0 0 1 1.8 1.8v8.6A1.8 1.8 0 0 1 19 15.8H9.6L5.4 19.4v-3.6H5a1.8 1.8 0 0 1-1.8-1.8z"/></svg>
+        <span class="fn-badge">50+</span>
+      </div>
+      <div class="fn-user">
+        <div class="fn-avatar">CA</div><span>CM Anika</span>
+        <svg width="9" height="9" viewBox="0 0 10 10" fill="#fff"><path d="M1 3.2 5 7.2 9 3.2z"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <div class="fn-body">
+
+    <!-- ================= LEFT NAV ================= -->
+    <nav class="fn-nav">
+      <div class="fn-nav-item">
+        <span class="car"></span>
+        <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="#3C3A49"><path d="M3 19.6a9 9 0 1 1 18 0z"/><path d="M12.9 17.6 17 10.4l-6.5 5.2z" fill="#fff"/></svg></span>
+        Dashboard
+      </div>
+      <div class="fn-nav-item">
+        <span class="car"><svg width="7" height="9" viewBox="0 0 10 12" fill="#8A8A93"><path d="M2 1.5 8 6l-6 4.5z"/></svg></span>
+        <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="#3C3A49"><path d="M5 3h14v18H5z"/><rect x="7.6" y="5.6" width="3" height="2.6" fill="#fff"/><rect x="13.4" y="5.6" width="3" height="2.6" fill="#fff"/><rect x="7.6" y="10.4" width="3" height="2.6" fill="#fff"/><rect x="13.4" y="10.4" width="3" height="2.6" fill="#fff"/><rect x="10.4" y="15.4" width="3.2" height="5.6" fill="#fff"/></svg></span>
+        My Company
+      </div>
+      <div class="fn-nav-item">
+        <span class="car"></span>
+        <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="#3C3A49"><rect x="3" y="4" width="18" height="17" rx="2.2"/><rect x="3" y="4" width="18" height="4.6" fill="#3C3A49"/><rect x="5.6" y="11" width="3.2" height="2.8" fill="#fff"/><rect x="10.4" y="11" width="3.2" height="2.8" fill="#fff"/><rect x="15.2" y="11" width="3.2" height="2.8" fill="#fff"/><rect x="5.6" y="15.6" width="3.2" height="2.8" fill="#fff"/><rect x="10.4" y="15.6" width="3.2" height="2.8" fill="#fff"/></svg></span>
+        Calendar
+      </div>
+      <div class="fn-nav-item active">
+        <span class="car"><svg width="7" height="9" viewBox="0 0 12 10" fill="#8A8A93"><path d="M1 2.4 6 8 11 2.4z"/></svg></span>
+        <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="#D100D1"><circle cx="8.4" cy="8" r="3.4"/><path d="M2.4 18.4c0-3.3 2.7-5.2 6-5.2s6 1.9 6 5.2z"/><circle cx="16.8" cy="8.8" r="2.7"/><path d="M13.4 18.4c0-2.6 1.8-4.3 4-4.3 2.1 0 3.8 1.5 4 3.8v.5z"/></svg></span>
+        Contacts
+      </div>
+      <div class="fn-sub">
+        <a href="#" class="on" onclick="return false">Pipeline</a>
+        <a href="#" onclick="return false">Applicants</a>
+        <a href="#" onclick="return false">Residents</a>
+        <a href="#" onclick="return false">Former Residents</a>
+        <a href="#" onclick="return false">Missed Calls</a>
+        <a href="#" onclick="return false">All Contacts</a>
+        <a href="#" onclick="return false">Do Not Rent List</a>
+      </div>
+      <div class="fn-nav-item">
+        <span class="car"><svg width="7" height="9" viewBox="0 0 10 12" fill="#8A8A93"><path d="M2 1.5 8 6l-6 4.5z"/></svg></span>
+        <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="#3C3A49"><rect x="3.2" y="3.6" width="17.6" height="16.8" rx="2.4"/><rect x="6.4" y="12.6" width="2.6" height="4.6" fill="#fff"/><rect x="10.7" y="9.4" width="2.6" height="7.8" fill="#fff"/><rect x="15" y="6.6" width="2.6" height="10.6" fill="#fff"/></svg></span>
+        Reports
+      </div>
+      <div class="fn-nav-item">
+        <span class="car"><svg width="7" height="9" viewBox="0 0 10 12" fill="#8A8A93"><path d="M2 1.5 8 6l-6 4.5z"/></svg></span>
+        <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="#3C3A49"><path d="M4.4 9.2h3.4L18 4.2v15.4l-10.2-5H4.4z"/><path d="M6.2 15.2h3l.8 5.2H7z"/></svg></span>
+        Bulk Message
+      </div>
+      <div class="fn-nav-item">
+        <span class="car"></span>
+        <span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="#3C3A49"><path d="M6.2 2.6h7.2L18.8 8v13.4H6.2z"/><path d="M13.4 2.6 18.8 8h-5.4z" fill="#fff"/><rect x="8.4" y="11" width="8" height="1.5" fill="#fff"/><rect x="8.4" y="14.2" width="8" height="1.5" fill="#fff"/><rect x="8.4" y="17.4" width="5" height="1.5" fill="#fff"/></svg></span>
+        Resources
+      </div>
+      <div class="fn-nav-foot">
+        <div class="fn-nav-item">
+          <span class="car"></span>
+          <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="#3C3A49"><circle cx="12" cy="12" r="9.2"/><path d="M11.2 6.4h1.6V12l4 2.4-.9 1.4-4.7-2.9z" fill="#fff"/></svg></span>
+          Recently Viewed
+        </div>
+      </div>
+    </nav>
+
+    <!-- ================= GUEST CARD ================= -->
+    <main class="fn-main">
+      <div class="fn-optionsrow">
+        <button class="fn-options" tabindex="-1">Options
+          <svg width="9" height="9" viewBox="0 0 10 10" fill="#3C3A49" style="margin-left:4px"><path d="M1 3.2 5 7.2 9 3.2z"/></svg>
+        </button>
+      </div>
+
+      <div class="fn-grid">
+
+        <!-- ---------- LEFT: contact + Prospect Notes ---------- -->
+        <aside class="card gc-left">
+          <div class="gc-btns">
+            <button class="gc-btn msg" tabindex="-1">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M3.4 5.2A1.6 1.6 0 0 1 5 3.6h14a1.6 1.6 0 0 1 1.6 1.6v8.4A1.6 1.6 0 0 1 19 15.2H9.8L5.6 18.8v-3.6H5a1.6 1.6 0 0 1-1.6-1.6z"/></svg>
+              Message
+            </button>
+            <button class="gc-btn call" tabindex="-1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M6.4 3.2 9.2 8l-2.1 2.1a13 13 0 0 0 6.8 6.8L16 14.8l4.8 2.8-1.4 2.6c-.6 1-1.8 1.3-3.1 1C10.2 19.7 4.3 13.8 2.8 7.7c-.3-1.3 0-2.5 1-3.1z"/></svg>
+              Call
+            </button>
+          </div>
+
+          <div class="gc-name">
+            <h1 id="gcName">Jordan Reed</h1>
+            <svg width="4" height="16" viewBox="0 0 4 16" fill="#3C3A49"><circle cx="2" cy="2" r="1.7"/><circle cx="2" cy="8" r="1.7"/><circle cx="2" cy="14" r="1.7"/></svg>
+          </div>
+
+          <div class="gc-contact">
+            <div><span class="lbl">Email:</span> <a href="#" id="gcEmail" onclick="return false">jordanreed84@gmail.com</a></div>
+            <div><span class="lbl">Phone:</span> <a href="#" id="gcPhone" onclick="return false">(404) 555-0182</a></div>
+          </div>
+
+          <div class="gc-rule"></div>
+          <div class="gc-addppl">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D100D1" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>
+            Add People
+          </div>
+          <div class="gc-rule"></div>
+          <div class="gc-temp">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5A623"><circle cx="12" cy="12" r="4.6"/><path d="M11.2 1.6h1.6v3.4h-1.6zm0 17.4h1.6v3.4h-1.6zM1.6 11.2h3.4v1.6H1.6zm17.4 0h3.4v1.6H19zM4.6 5.7l1.1-1.1 2.4 2.4-1.1 1.1zm11.3 11.3 1.1-1.1 2.4 2.4-1.1 1.1zM4.6 18.3l2.4-2.4 1.1 1.1-2.4 2.4zM15.9 7l2.4-2.4 1.1 1.1L17 8.1z"/></svg>
+            WARM
+            <svg width="9" height="9" viewBox="0 0 10 10" fill="#3C3A49"><path d="M1 3.2 5 7.2 9 3.2z"/></svg>
+          </div>
+          <div class="gc-rule"></div>
+
+          <h2 class="gc-h">Prospect Notes</h2>
+          <div class="notes-wrap">
+            <textarea id="notes" spellcheck="true" placeholder="Add notes about this prospect…" aria-label="Prospect Notes"></textarea>
+            <div class="notes-foot">
+              <span class="notes-status" id="notesStatus"></span>
+              <span class="saved-flag" id="savedFlag">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#14BD6E" stroke-width="3"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg>
+                Saved
+              </span>
+              <button id="saveNotes" disabled>Save</button>
+            </div>
+          </div>
+
+          <div class="gc-rule"></div>
+          <h2 class="gc-h">Preferences</h2>
+          <div class="pref-row" id="rowLayout"><span class="k">Layout:</span> <span class="chip">1 Bedroom <span class="x">&times;</span></span>
+            <span class="end">&times; <svg width="9" height="9" viewBox="0 0 10 10" fill="#8A8A93"><path d="M1 3.2 5 7.2 9 3.2z"/></svg></span></div>
+          <div class="pref-row" id="rowBaths"><span class="k">Bathrooms:</span> <span class="v">1+ Bathrooms</span>
+            <span class="end">&times; <svg width="9" height="9" viewBox="0 0 10 10" fill="#8A8A93"><path d="M1 3.2 5 7.2 9 3.2z"/></svg></span></div>
+          <div class="pref-row"><span class="k">Move-In Date:</span> <span class="v set">Set</span>
+            <span class="end"><svg width="9" height="9" viewBox="0 0 10 10" fill="#8A8A93"><path d="M1 3.2 5 7.2 9 3.2z"/></svg></span></div>
+          <div class="pref-row" id="rowBudget"><span class="k">Budget:</span> <span class="v">$1,750 or less</span>
+            <span class="end">&times; <svg width="9" height="9" viewBox="0 0 10 10" fill="#8A8A93"><path d="M1 3.2 5 7.2 9 3.2z"/></svg></span></div>
+          <div class="pref-row"><span class="k">Amenities:</span> <span class="v set">Set</span>
+            <span class="end"><svg width="9" height="9" viewBox="0 0 10 10" fill="#8A8A93"><path d="M1 3.2 5 7.2 9 3.2z"/></svg></span></div>
+          <div class="pref-row"><span class="k">Pets and Assistance Animals:</span> <span class="v set">Set</span>
+            <span class="end"><svg width="9" height="9" viewBox="0 0 10 10" fill="#8A8A93"><path d="M1 3.2 5 7.2 9 3.2z"/></svg></span></div>
+
+          <div style="height:14px"></div>
+          <h2 class="gc-h">Marketing</h2>
+          <div class="pref-row" id="rowLead"><span class="k">Lead Source:</span> <span class="v">Website</span>
+            <span class="end"><svg width="9" height="9" viewBox="0 0 10 10" fill="#8A8A93"><path d="M1 3.2 5 7.2 9 3.2z"/></svg></span></div>
+          <div class="pref-row"><span class="k">Discovery Source:</span> <span class="v set">Set</span>
+            <span class="end"><svg width="9" height="9" viewBox="0 0 10 10" fill="#8A8A93"><path d="M1 3.2 5 7.2 9 3.2z"/></svg></span></div>
+        </aside>
+
+        <!-- ---------- RIGHT: activity cards + community record ---------- -->
+        <section class="gc-right">
+          <div class="act-cards">
+            <div class="card act-card">
+              <span class="ic">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="#494949"><path d="M5 3.4h11.4L20 7v13.6H5z"/><rect x="7.4" y="9.4" width="9.6" height="1.5" fill="#fff"/><rect x="7.4" y="12.6" width="9.6" height="1.5" fill="#fff"/><rect x="7.4" y="15.8" width="6.4" height="1.5" fill="#fff"/></svg>
+                <span class="plusbadge"><svg width="8" height="8" viewBox="0 0 10 10" fill="#fff"><rect x="4.2" y="1" width="1.6" height="8"/><rect x="1" y="4.2" width="8" height="1.6"/></svg></span>
+              </span>Add Task
+            </div>
+            <div class="card act-card">
+              <span class="ic">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="#494949"><rect x="3.4" y="4.4" width="17.2" height="16" rx="1.6"/><rect x="3.4" y="4.4" width="17.2" height="4" fill="#494949"/><rect x="6" y="11" width="3" height="2.6" fill="#fff"/><rect x="10.5" y="11" width="3" height="2.6" fill="#fff"/><rect x="15" y="11" width="3" height="2.6" fill="#fff"/><rect x="6" y="15.4" width="3" height="2.6" fill="#fff"/><rect x="10.5" y="15.4" width="3" height="2.6" fill="#fff"/></svg>
+                <span class="plusbadge"><svg width="8" height="8" viewBox="0 0 10 10" fill="#fff"><rect x="4.2" y="1" width="1.6" height="8"/><rect x="1" y="4.2" width="8" height="1.6"/></svg></span>
+              </span>Add Tour
+            </div>
+            <div class="card act-card">
+              <span class="ic">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="#494949"><rect x="2.6" y="5" width="18.8" height="14" rx="1.6"/><rect x="5.4" y="8.4" width="4.4" height="1.5" fill="#fff"/><rect x="5.4" y="11.4" width="13" height="1.5" fill="#fff"/><rect x="5.4" y="14.4" width="13" height="1.5" fill="#fff"/></svg>
+                <span class="plusbadge"><svg width="8" height="8" viewBox="0 0 10 10" fill="#fff"><rect x="4.2" y="1" width="1.6" height="8"/><rect x="1" y="4.2" width="8" height="1.6"/></svg></span>
+              </span>Add Quote
+            </div>
+          </div>
+
+          <div class="comm-card">
+            <div class="tabstrip">
+              <div class="tab js-comm">Cortland at the Village</div>
+              <div class="tabplus">+</div>
+            </div>
+            <div class="comm-body">
+
+              <div class="sec">
+                <div class="sec-head"><h2>Overview</h2><span class="va-pill">Virtual Assistant Disabled</span></div>
+                <div class="tbl">
+                  <div class="thead g-over"><div>Agent</div><div>Team</div><div>Date started</div><div>Status</div><div>Action Required</div></div>
+                  <div class="trow g-over">
+                    <div class="agentcell"><span class="ini">CA</span><svg width="9" height="9" viewBox="0 0 10 10" fill="#8A8A93"><path d="M1 3.2 5 7.2 9 3.2z"/></svg></div>
+                    <div class="js-comm">Cortland at the Village</div>
+                    <div id="ovStarted">Aug 18, 2026<br><span style="color:var(--fn-text)">10:42 AM</span></div>
+                    <div><span class="status-toured">TOURED <svg width="9" height="9" viewBox="0 0 10 10" fill="#14BD6E"><path d="M1 3.2 5 7.2 9 3.2z"/></svg></span></div>
+                    <div>None</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sec">
+                <div class="sec-head"><h2>Tasks</h2></div>
+                <div class="tbl">
+                  <div class="thead g-task"><div>Agent</div><div>Team</div><div>Due Date</div><div>Description</div><div></div></div>
+                  <div class="trow g-task">
+                    <div class="agentcell"><span class="ini">CA</span></div>
+                    <div class="js-comm">Cortland at the Village</div>
+                    <div id="taskDue">Aug 24, 2026</div>
+                    <div><b>Task - Follow Up</b> post-tour</div>
+                    <div class="rowacts">
+                      <span class="circbtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3C3A49" stroke-width="2"><circle cx="12" cy="12" r="8.4"/><path d="M8 12.4l2.8 2.8L16.4 9.6"/></svg></span>
+                      <svg width="4" height="14" viewBox="0 0 4 16" fill="#3C3A49"><circle cx="2" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/></svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sec">
+                <div class="sec-head"><h2>Tours</h2></div>
+                <div class="tbl">
+                  <div class="thead g-tour"><div>Agent</div><div>Team</div><div>Date</div><div>Description</div><div></div></div>
+                  <div class="trow g-tour">
+                    <div class="agentcell"><span class="ini">CA</span></div>
+                    <div class="js-comm">Cortland at the Village</div>
+                    <div id="tourDate"><b>Aug 20</b> - 10:30am - 11:30am<br>Created via Manual</div>
+                    <div>
+                      <div class="tour-type">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="#B9B8C0"><circle cx="8.6" cy="9" r="3.2"/><path d="M2.8 18.6c0-3 2.6-4.8 5.8-4.8s5.8 1.8 5.8 4.8z"/><circle cx="16.8" cy="9.6" r="2.5"/><path d="M13.6 18.6c0-2.4 1.7-4 3.9-4 2 0 3.6 1.4 3.8 3.5v.5z"/></svg>
+                        In Person - Agent Guided
+                      </div>
+                      <div class="tour-out">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14BD6E" stroke-width="3" style="flex:0 0 14px;margin-top:3px"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg>
+                        <span>The prospect showed up to the appointment.</span>
+                      </div>
+                      <div class="tour-sub">The appointment status is Completed</div>
+                    </div>
+                    <div class="rowacts">
+                      <svg width="4" height="14" viewBox="0 0 4 16" fill="#3C3A49"><circle cx="2" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/></svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+
+  </div>
+</div>
+
+<!-- ================= PRACTICE ACTIVITY — floating window (not Funnel) ================= -->
+<button class="pa-fab cue" id="paFab">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 2.6h8.2L19.4 8v13.4H6z"/><rect x="8.6" y="10.6" width="8.2" height="1.5" fill="#002D72"/><rect x="8.6" y="13.8" width="8.2" height="1.5" fill="#002D72"/><rect x="8.6" y="17" width="5.2" height="1.5" fill="#002D72"/></svg>
+  <span class="pa-fab-txt"><span id="paFabLabel">Tour summary</span><span class="pa-fab-sub" id="paFabSub">Start here</span></span>
+</button>
+
+<div class="pa-win" id="paWin" role="dialog" aria-label="Practice activity — Jordan Reed">
+  <div class="pa-head" id="paDrag">
+    <div class="pa-headtext">
+      <div class="pa-eyebrow">Practice Activity</div>
+      <h2 id="paTitle">Prospect 1 of 3 &mdash; Jordan Reed</h2>
+      <p class="pa-helper" id="paHelper">Read the summary, then write Prospect Notes in Funnel. You can keep this window open while you type.</p>
+    </div>
+    <button class="pa-close" id="paClose" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="pa-steps" id="paSteps">
+    <span class="pa-step" data-step="1"><i>1</i> Read Summary</span>
+    <span class="pa-step" data-step="2"><i>2</i> Write &amp; Save Notes</span>
+    <span class="pa-step" data-step="3"><i>3</i> Review</span>
+    <span class="pa-reviewtag hide" id="paReviewTag">Review Mode</span>
+    <span class="pa-reviewwho hide" id="paReviewWho"></span>
+  </div>
+
+  <!-- STATE 1 : summary -->
+  <div class="pa-body" id="stateWrite">
+    <div class="pa-instruct">
+      <p id="paInstruct">Read Jordan's tour summary, then write Prospect Notes on the Guest Card.</p>
+    </div>
+    <p class="pa-sub">Tour Summary</p>
+    <p class="pa-summary" id="paSummary">Jordan is relocating to Atlanta for a new job downtown and hopes to move by September 15. During the tour, Jordan really liked the fitness center and shared that in-unit laundry is a must-have. Covered parking would be nice to have, but it is not essential. Jordan is concerned about street noise and said an apartment facing Peachtree would be a deal breaker. Jordan is also touring another community later this week before making a decision.</p>
+    <div class="pa-divider"></div>
+    <p class="pa-sub">What to watch for</p>
+    <ul class="pa-list">
+      <li>Must Haves vs. Nice to Haves</li>
+      <li>Reasons for moving</li>
+      <li>Concerns/Challenges</li>
+      <li>Deal Breakers</li>
+    </ul>
+    <p class="pa-guide">These are prompts to think about &mdash; not a checklist to copy. Drag the blue header to move this window, or drag any corner or edge to resize it.</p>
+  </div>
+
+  <!-- STATE 2 : review -->
+  <div class="pa-body hide" id="stateReview">
+    <div class="pa-saved">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#116B3F" stroke-width="3"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg>
+      Prospect Notes saved
+    </div>
+    <h3>Review your own notes.</h3>
+    <p style="margin:0 0 10px;font-size:14px;line-height:1.55">Look back at what you wrote on the Guest Card. Did you capture what you learned about:</p>
+    <label class="pa-check"><input type="checkbox"> Reason for moving</label>
+    <label class="pa-check"><input type="checkbox"> Must-haves vs. nice-to-haves</label>
+    <label class="pa-check"><input type="checkbox"> Concerns / challenges</label>
+    <label class="pa-check"><input type="checkbox"> Deal breakers</label>
+    <p class="pa-guide" style="margin-top:14px">Not every prospect will include all four. Check whether your notes captured the meaningful information that was actually shared.</p>
+
+    <div id="exampleBlock" class="hide">
+      <p class="pa-sub" style="margin-top:22px">A strong example</p>
+      <div class="pa-example">
+        <ul id="paExampleList">
+          <li>Relocating to Atlanta for new job downtown; targeting 9/15 move-in</li>
+          <li>Must-have: in-unit laundry</li>
+          <li>Nice-to-have: covered parking</li>
+          <li>Really liked fitness center</li>
+          <li>Concerned about street noise</li>
+          <li>Deal breaker: apartment facing Peachtree</li>
+          <li>Touring another community later this week before deciding</li>
+        </ul>
+      </div>
+      <p class="pa-hint">Your notes do not need to match this wording. The goal is to capture the information another associate would need to continue the relationship without starting over.</p>
+    </div>
+  </div>
+
+  <!-- STATE 3 : completion -->
+  <div class="pa-body hide" id="stateEnd">
+    <p style="font-size:15px;line-height:1.6;font-weight:600;color:var(--ct-navy);margin:0 0 12px">You&rsquo;ve completed all three Prospect Note scenarios.</p>
+    <p style="font-size:14px;line-height:1.65;margin:0 0 4px">You can now review any of the three prospects and use your notes during the group discussion.</p>
+    <div class="pa-divider"></div>
+    <p class="pa-sub">Keep practicing these on every tour</p>
+    <ul class="pa-list">
+      <li>Must Haves vs. Nice to Haves</li>
+      <li>Reasons for moving</li>
+      <li>Concerns/Challenges</li>
+      <li>Deal Breakers</li>
+    </ul>
+    <p class="pa-hint" style="font-weight:600;color:var(--ct-navy);font-size:14px">Let your Talent Development Manager know that you have completed the activity. You may now close this page.</p>
+  </div>
+
+  <!-- STATE 4 : restart confirmation -->
+  <div class="pa-body hide" id="stateConfirm">
+    <h3>Restart activity?</h3>
+    <p style="font-size:14px;line-height:1.65;margin:0">This will clear your Prospect Notes and progress for all three scenarios and return you to Prospect 1.</p>
+  </div>
+
+  <div class="pa-foot" id="paFoot">
+    <button class="btn btn-ghost hide" id="btnCloseOnly">Close</button>
+    <button class="btn btn-primary hide" id="btnDoneReading">Done reading &mdash; write notes</button>
+    <button class="btn btn-ghost hide" id="btnSummaryBack">Tour summary</button>
+    <button class="btn btn-primary hide" id="btnViewReview">View review &amp; example</button>
+    <button class="btn btn-ghost hide" id="btnEdit">Edit my notes</button>
+    <button class="btn btn-primary hide" id="btnCompare">Compare with a strong example</button>
+    <button class="btn btn-primary hide" id="btnNext">Next Prospect &rsaquo;</button>
+    <button class="btn btn-ghost hide" id="btnRestartAsk">Restart Activity</button>
+    <button class="btn btn-primary hide" id="btnReviewScenarios">Review Scenarios</button>
+    <button class="btn btn-ghost hide" id="btnCancelRestart">Cancel</button>
+    <button class="btn btn-primary hide" id="btnConfirmRestart">Restart Activity</button>
+  </div>
+
+  <div class="pa-rz n"  data-dir="n"></div>
+  <div class="pa-rz s"  data-dir="s"></div>
+  <div class="pa-rz w"  data-dir="w"></div>
+  <div class="pa-rz e"  data-dir="e"></div>
+  <div class="pa-rz nw" data-dir="nw"></div>
+  <div class="pa-rz ne" data-dir="ne"></div>
+  <div class="pa-rz sw" data-dir="sw"></div>
+  <div class="pa-rz se" data-dir="se" title="Drag to resize"></div>
+</div>
+
+<div class="pa-nav hide" id="paNav">
+  <div class="pa-nav-head">Review Mode</div>
+  <button class="pa-nav-btn" data-i="0"><b>1</b> Jordan Reed</button>
+  <button class="pa-nav-btn" data-i="1"><b>2</b> Maya Torres</button>
+  <button class="pa-nav-btn" data-i="2"><b>3</b> Devin Brooks</button>
+  <button class="pa-nav-restart" id="btnNavRestart">Restart activity</button>
+</div>
+<script>
+document.getElementById('logo').src = "data:image/png;base64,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";
+
+/* ===================== prospect data ===================== */
+const PROSPECTS = [
+  {
+    name:'Jordan Reed', first:'Jordan',
+    email:'jordanreed84@gmail.com', phone:'(404) 555-0182',
+    community:'Cortland at the Village',
+    started:'Aug 18, 2026', startedTime:'10:42 AM',
+    taskDue:'Aug 24, 2026',
+    tourDate:'<b>Aug 20</b> - 10:30am - 11:30am<br>Created via Manual',
+    layout:{v:'1 Bedroom', chip:true}, baths:{v:'1+ Bathrooms'}, budget:{v:'$1,750 or less'},
+    lead:'Website',
+    summary:"Jordan is relocating to Atlanta for a new job downtown and hopes to move by September 15. During the tour, Jordan really liked the fitness center and shared that in-unit laundry is a must-have. Covered parking would be nice to have, but it is not essential. Jordan is concerned about street noise and said an apartment facing Peachtree would be a deal breaker. Jordan is also touring another community later this week before making a decision.",
+    example:[
+      'Relocating to Atlanta for new job downtown; targeting 9/15 move-in',
+      'Must-have: in-unit laundry',
+      'Nice-to-have: covered parking',
+      'Really liked fitness center',
+      'Concerned about street noise',
+      'Deal breaker: apartment facing Peachtree',
+      'Touring another community later this week before deciding'
+    ]
+  },
+  {
+    name:'Maya Torres', first:'Maya',
+    email:'m.torres.atl@gmail.com', phone:'(678) 555-0143',
+    community:'Cortland North Brookhaven',
+    started:'Aug 19, 2026', startedTime:'9:15 AM',
+    taskDue:'Aug 25, 2026',
+    tourDate:'<b>Aug 21</b> - 1:00pm - 2:00pm<br>Created via Manual',
+    layout:{v:null}, baths:{v:'1+ Bathrooms'}, budget:{v:null},
+    lead:'Apartments.com',
+    summary:"Maya's current lease ends at the end of September, and she would like to move around September 25. She works from home several days a week and is looking for a two-bedroom so the second bedroom can serve as a dedicated office. Staying under $2,300 per month is important to her. Maya loved the pool and mentioned that a pool view would be great, but she said it would not determine her decision. She would prefer a kitchen with an island and liked the layout she toured. She is comparing monthly costs before deciding which community works best for her.",
+    example:[
+      'Current lease ends late September; targeting move around 9/25',
+      'Needs 2BR for dedicated work-from-home office',
+      'Important to stay under $2,300/month',
+      'Nice-to-have: pool view',
+      'Prefers kitchen with island; liked toured layout',
+      'Comparing total monthly costs before deciding'
+    ]
+  },
+  {
+    name:'Devin Brooks', first:'Devin',
+    email:'devin.brooks22@gmail.com', phone:'(470) 555-0117',
+    community:'Cortland at the Village',
+    started:'Aug 17, 2026', startedTime:'4:38 PM',
+    taskDue:'Aug 25, 2026',
+    tourDate:'<b>Aug 21</b> - 11:00am - 12:00pm<br>Created via SmartRent',
+    layout:{v:'1 Bedroom', chip:true}, baths:{v:'1+ Bathrooms'}, budget:{v:null},
+    lead:'Referral',
+    summary:"Devin is relocating across town to shorten the commute to a new office and would like to move by October 10. Devin liked the community and especially the covered parking and fitness center. An upper-floor apartment is strongly preferred because Devin is concerned about noise from neighbors above. Devin said a ground-floor apartment would not be considered. EV charging is important because Devin drives an electric vehicle. The apartment toured was a good fit overall, but Devin wants to confirm that an upper-floor option with convenient access to EV charging will be available before moving forward.",
+    example:[
+      'Relocating across town for shorter commute to new office; targeting move by 10/10',
+      'Strongly prefers upper-floor apartment due to noise concern',
+      'Deal breaker: will not consider ground-floor apartment',
+      'EV charging is important',
+      'Liked covered parking and fitness center',
+      'Wants to confirm upper-floor availability with convenient EV charging before moving forward'
+    ]
+  }
+];
+
+/* ===================== elements ===================== */
+const notes   = document.getElementById('notes');
+const saveBtn = document.getElementById('saveNotes');
+const savedFlag = document.getElementById('savedFlag');
+const status  = document.getElementById('notesStatus');
+
+const gcName = document.getElementById('gcName');
+const gcEmail= document.getElementById('gcEmail');
+const gcPhone= document.getElementById('gcPhone');
+const rowLayout = document.getElementById('rowLayout');
+const rowBaths  = document.getElementById('rowBaths');
+const rowBudget = document.getElementById('rowBudget');
+const rowLead   = document.getElementById('rowLead');
+const ovStarted = document.getElementById('ovStarted');
+const taskDueEl = document.getElementById('taskDue');
+const tourDateEl= document.getElementById('tourDate');
+
+const win      = document.getElementById('paWin');
+const head     = document.getElementById('paDrag');
+const steps    = document.getElementById('paSteps');
+const fab      = document.getElementById('paFab');
+const fabLabel = document.getElementById('paFabLabel');
+const fabSub   = document.getElementById('paFabSub');
+
+const paTitle    = document.getElementById('paTitle');
+const paHelper   = document.getElementById('paHelper');
+const paInstruct = document.getElementById('paInstruct');
+const paSummary  = document.getElementById('paSummary');
+const paExample  = document.getElementById('paExampleList');
+const reviewTag  = document.getElementById('paReviewTag');
+const reviewWho  = document.getElementById('paReviewWho');
+
+const stateWrite   = document.getElementById('stateWrite');
+const stateReview  = document.getElementById('stateReview');
+const stateEnd     = document.getElementById('stateEnd');
+const stateConfirm = document.getElementById('stateConfirm');
+const exampleBlock = document.getElementById('exampleBlock');
+
+const btnCloseOnly     = document.getElementById('btnCloseOnly');
+const btnDoneReading   = document.getElementById('btnDoneReading');
+const btnSummaryBack   = document.getElementById('btnSummaryBack');
+const btnViewReview    = document.getElementById('btnViewReview');
+const btnEdit          = document.getElementById('btnEdit');
+const btnCompare       = document.getElementById('btnCompare');
+const btnNext          = document.getElementById('btnNext');
+const btnRestartAsk    = document.getElementById('btnRestartAsk');
+const btnReviewScen    = document.getElementById('btnReviewScenarios');
+const btnCancelRestart = document.getElementById('btnCancelRestart');
+const btnConfirmRestart= document.getElementById('btnConfirmRestart');
+const btnClose         = document.getElementById('paClose');
+
+const nav        = document.getElementById('paNav');
+const navBtns    = Array.from(document.querySelectorAll('.pa-nav-btn'));
+const btnNavRestart = document.getElementById('btnNavRestart');
+
+const MIN_W = 430, MIN_H = 330, EDGE = 130;
+const DEFAULT_HELPER = 'Read the summary, then write Prospect Notes in Funnel. You can keep this window open while you type.';
+
+/* ===================== state ===================== */
+let work  = PROSPECTS.map(() => ({ text:'', saved:false, compared:false }));
+let idx   = 0;
+let mode  = 'practice';         // practice | review
+let phase = 'write';            // write | review | done | confirm
+let placed = false;
+let beganWriting = false;       // summary has been closed at least once for this prospect
+let returnPhase = 'done';       // where Cancel goes back to
+
+const show = el => el.classList.remove('hide');
+const hide = el => el.classList.add('hide');
+
+/* ---------- session persistence (this browser session only) ---------- */
+const SKEY = 'cortland-prospect-notes-activity-v1';
+let saveTimer = null;
+
+function saveSession(){
+  try {
+    sessionStorage.setItem(SKEY, JSON.stringify({ v:1, work:work, idx:idx, mode:mode, phase:phase }));
+  } catch (e) { /* storage unavailable — activity still works, just no refresh protection */ }
+}
+function saveSessionSoon(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveSession, 250);
+}
+function clearSession(){
+  try { sessionStorage.removeItem(SKEY); } catch (e) {}
+}
+function readSession(){
+  try {
+    const raw = sessionStorage.getItem(SKEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    if (!d || d.v !== 1 || !Array.isArray(d.work) || d.work.length !== 3) return null;
+    return d;
+  } catch (e) { return null; }
+}
+
+/* ===================== window placement (unchanged) ===================== */
+function place(){
+  /* keep the default position clear of the Prospect Notes column on narrower
+     laptops (e.g. 1366x768 at 125% scaling ~= 1093px of CSS width) */
+  const w = Math.min(660, Math.max(MIN_W, window.innerWidth - 540));
+  const h = Math.min(700, window.innerHeight - 80);
+  win.style.width  = w + 'px';
+  win.style.height = h + 'px';
+  win.style.left   = Math.max(16, window.innerWidth - w - 28) + 'px';
+  win.style.top    = Math.max(16, Math.round((window.innerHeight - h) / 2)) + 'px';
+  placed = true;
+}
+function clamp(){
+  const r = win.getBoundingClientRect();
+  let left = parseFloat(win.style.left) || 0;
+  let top  = parseFloat(win.style.top)  || 0;
+  left = Math.min(left, window.innerWidth  - EDGE);
+  left = Math.max(left, EDGE - r.width);
+  top  = Math.min(top,  window.innerHeight - 48);
+  top  = Math.max(top, 0);
+  win.style.left = left + 'px';
+  win.style.top  = top  + 'px';
+}
+function ensureFit(){
+  const h = Math.min(win.offsetHeight, window.innerHeight - 32);
+  win.style.height = h + 'px';
+  const top = parseFloat(win.style.top) || 0;
+  if (top + h > window.innerHeight - 12){
+    win.style.top = Math.max(12, window.innerHeight - 12 - h) + 'px';
+  }
+  clamp();
+}
+window.addEventListener('resize', () => { if (placed) clamp(); });
+
+/* ===================== open / close ===================== */
+function openWin(){
+  if (!placed) place();
+  win.classList.add('open');
+  ensureFit();
+  fab.classList.add('gone');
+  fab.classList.remove('cue');
+  fabSub.textContent = 'Prospect ' + (idx + 1) + ' of 3';
+  updateSteps();
+}
+function closeWin(focusNotes){
+  win.classList.remove('open');
+  fab.classList.remove('gone');
+  if (phase === 'write') beganWriting = true;
+  updateSteps();
+  if (focusNotes && !notes.readOnly){
+    notes.focus();
+    notes.setSelectionRange(notes.value.length, notes.value.length);
+  }
+}
+fab.addEventListener('click', openWin);
+btnClose.addEventListener('click', () => closeWin(true));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && win.classList.contains('open')) closeWin(true);
+});
+
+/* ===================== drag ===================== */
+let drag = null, rs = null;
+
+head.addEventListener('pointerdown', e => {
+  if (e.target.closest('#paClose')) return;
+  const r = win.getBoundingClientRect();
+  drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+  win.classList.add('dragging');
+  e.preventDefault();
+});
+
+/* ---------- resize: four corners + four edges ---------- */
+document.querySelectorAll('.pa-rz').forEach(h => {
+  h.addEventListener('pointerdown', e => {
+    const r = win.getBoundingClientRect();
+    rs = { dir: h.dataset.dir, x: e.clientX, y: e.clientY, w: r.width, h: r.height, l: r.left, t: r.top };
+    win.classList.add('dragging');
+    e.preventDefault();
+    e.stopPropagation();
+  });
+});
+
+document.addEventListener('pointermove', e => {
+  if (drag){
+    win.style.left = (e.clientX - drag.dx) + 'px';
+    win.style.top  = (e.clientY - drag.dy) + 'px';
+    clamp();
+  } else if (rs){
+    const dx = e.clientX - rs.x, dy = e.clientY - rs.y, d = rs.dir;
+    let l = rs.l, t = rs.t, w = rs.w, h = rs.h;
+    if (d.includes('e')) w = Math.max(MIN_W, Math.min(rs.w + dx, window.innerWidth - rs.l - 8));
+    if (d.includes('s')) h = Math.max(MIN_H, Math.min(rs.h + dy, window.innerHeight - rs.t - 8));
+    if (d.includes('w')){
+      w = Math.max(MIN_W, Math.min(rs.w - dx, rs.l + rs.w - 8));
+      l = rs.l + rs.w - w;
+    }
+    if (d.includes('n')){
+      h = Math.max(MIN_H, Math.min(rs.h - dy, rs.t + rs.h - 8));
+      t = rs.t + rs.h - h;
+    }
+    win.style.width  = w + 'px';
+    win.style.height = h + 'px';
+    win.style.left   = l + 'px';
+    win.style.top    = t + 'px';
+  }
+});
+
+function endGesture(){
+  if (!drag && !rs) return;
+  drag = null; rs = null;
+  win.classList.remove('dragging');
+}
+document.addEventListener('pointerup', endGesture);
+document.addEventListener('pointercancel', endGesture);
+
+/* ===================== guest card ===================== */
+const CARET = '<svg width="9" height="9" viewBox="0 0 10 10" fill="#8A8A93"><path d="M1 3.2 5 7.2 9 3.2z"/></svg>';
+function prefRow(label, val, chip){
+  if (!val || !val.v){
+    return '<span class="k">' + label + ':</span> <span class="v set">Set</span>' +
+           '<span class="end">' + CARET + '</span>';
+  }
+  const v = val.chip
+    ? '<span class="chip">' + val.v + ' <span class="x">&times;</span></span>'
+    : '<span class="v">' + val.v + '</span>';
+  return '<span class="k">' + label + ':</span> ' + v +
+         '<span class="end">&times; ' + CARET + '</span>';
+}
+
+function loadGuestCard(){
+  const p = PROSPECTS[idx];
+  document.title = 'Prospect Notes Practice — ' + p.name;
+  gcName.textContent  = p.name;
+  gcEmail.textContent = p.email;
+  gcPhone.textContent = p.phone;
+  rowLayout.innerHTML = prefRow('Layout', p.layout);
+  rowBaths.innerHTML  = prefRow('Bathrooms', p.baths);
+  rowBudget.innerHTML = prefRow('Budget', p.budget);
+  rowLead.innerHTML   = prefRow('Lead Source', {v:p.lead});
+  document.querySelectorAll('.js-comm').forEach(el => el.textContent = p.community);
+  ovStarted.innerHTML = p.started + '<br><span style="color:var(--fn-text)">' + p.startedTime + '</span>';
+  taskDueEl.textContent = p.taskDue;
+  tourDateEl.innerHTML  = p.tourDate;
+  win.setAttribute('aria-label', 'Practice activity — ' + p.name);
+}
+
+function loadNotes(){
+  const w = work[idx];
+  notes.value = w.text;
+  notes.readOnly = w.saved;
+  saveBtn.disabled = notes.value.trim().length === 0;
+  saveBtn.classList.toggle('hide', w.saved);
+  savedFlag.classList.toggle('on', w.saved);
+  status.textContent = w.saved ? (w.savedAt || '') : '';
+}
+
+/* ===================== popup content ===================== */
+function loadWindowContent(){
+  const p = PROSPECTS[idx];
+  paTitle.textContent   = 'Prospect ' + (idx + 1) + ' of 3 \u2014 ' + p.name;
+  paInstruct.textContent= 'Read ' + p.first + "'s tour summary, then write Prospect Notes on the Guest Card.";
+  paSummary.textContent = p.summary;
+  paExample.innerHTML   = p.example.map(t => '<li>' + t + '</li>').join('');
+  btnNext.innerHTML     = (idx === 2) ? 'Finish Activity' : 'Next Prospect &rsaquo;';
+  fabLabel.textContent  = 'Tour summary';
+  fabSub.textContent    = 'Prospect ' + (idx + 1) + ' of 3';
+}
+
+function currentStage(){
+  if (phase === 'review') return 3;
+  if (phase === 'write')  return beganWriting ? 2 : 1;
+  return 3;
+}
+function updateSteps(){ setSteps(currentStage()); }
+
+function setSteps(active){
+  steps.querySelectorAll('.pa-step').forEach(el => {
+    const n = Number(el.dataset.step);
+    el.classList.toggle('on', n === active);
+    el.classList.toggle('done', n < active);
+  });
+}
+
+function renderPhase(){
+  [stateWrite, stateReview, stateEnd, stateConfirm].forEach(hide);
+  [btnCloseOnly, btnDoneReading, btnSummaryBack, btnViewReview, btnEdit,
+   btnCompare, btnNext, btnRestartAsk, btnReviewScen,
+   btnCancelRestart, btnConfirmRestart].forEach(hide);
+
+  const inReview = (mode === 'review');
+  const chrome = (phase === 'done' || phase === 'confirm');
+  steps.classList.toggle('hide', chrome);
+  steps.querySelectorAll('.pa-step').forEach(el => el.classList.toggle('hide', inReview || chrome));
+  reviewTag.classList.toggle('hide', !inReview);
+  reviewWho.classList.toggle('hide', !inReview);
+  if (inReview) reviewWho.textContent = 'Prospect ' + (idx + 1) + ' of 3 \u2014 ' + PROSPECTS[idx].name;
+
+  if (phase === 'write'){
+    show(stateWrite); show(btnCloseOnly);
+    if (inReview){ show(btnViewReview); paHelper.textContent = 'Reviewing completed work. Your saved notes are on the Guest Card.'; }
+    else { show(btnDoneReading); paHelper.textContent = DEFAULT_HELPER; }
+    updateSteps();
+    fabLabel.textContent = 'Tour summary';
+  } else if (phase === 'review'){
+    show(stateReview); stateReview.scrollTop = 0;
+    if (placed) ensureFit();
+    if (inReview){ show(btnSummaryBack); paHelper.textContent = 'Reviewing completed work. Your saved notes are on the Guest Card.'; }
+    else { paHelper.textContent = DEFAULT_HELPER; }
+    show(btnEdit);
+    if (work[idx].compared){ show(exampleBlock); if (!inReview) show(btnNext); }
+    else { hide(exampleBlock); show(btnCompare); }
+    setSteps(3);
+    fabLabel.textContent = 'Review activity';
+  } else if (phase === 'done'){
+    show(stateEnd);
+    if (placed) ensureFit();
+    show(btnRestartAsk); show(btnReviewScen);
+    paTitle.textContent = 'Activity complete';
+    paHelper.textContent = 'All three prospects are done. Your notes are saved on each Guest Card.';
+    fabLabel.textContent = 'Activity';
+  } else {
+    show(stateConfirm);
+    if (placed) ensureFit();
+    show(btnCancelRestart); show(btnConfirmRestart);
+    paTitle.textContent = 'Restart activity?';
+    paHelper.textContent = 'This clears your work for all three scenarios.';
+    fabLabel.textContent = 'Activity';
+  }
+
+  navBtns.forEach(b => b.classList.toggle('on', Number(b.dataset.i) === idx));
+}
+
+/* ===================== prospect switching ===================== */
+function loadProspect(i, opts){
+  opts = opts || {};
+  idx = i;
+  beganWriting = false;
+  if (!opts.silent) saveSessionSoon();
+  loadGuestCard();
+  loadNotes();
+  loadWindowContent();
+  if (opts.resetWindow){
+    win.classList.remove('open');
+    win.removeAttribute('style');
+    placed = false;
+  }
+  phase = opts.phase || 'write';
+  renderPhase();
+  if (opts.open) openWin();
+  else if (!opts.keepOpen) { fab.classList.remove('gone'); }
+}
+
+/* ===================== Prospect Notes ===================== */
+notes.addEventListener('input', () => {
+  work[idx].text = notes.value;
+  saveSessionSoon();
+  saveBtn.disabled = notes.value.trim().length === 0;
+  if (savedFlag.classList.contains('on')){
+    savedFlag.classList.remove('on');
+    saveBtn.classList.remove('hide');
+    work[idx].saved = false;
+  }
+});
+
+saveBtn.addEventListener('click', () => {
+  if (notes.value.trim().length === 0) return;
+  notes.readOnly = true;
+  saveBtn.classList.add('hide');
+  savedFlag.classList.add('on');
+  const t = 'Last saved ' + new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+  status.textContent = t;
+  work[idx].text = notes.value;
+  work[idx].saved = true;
+  work[idx].savedAt = t;
+  phase = 'review';
+  saveSession();
+  renderPhase();
+  openWin();
+});
+
+/* ===================== buttons ===================== */
+btnCloseOnly.addEventListener('click', () => closeWin(false));
+btnDoneReading.addEventListener('click', () => closeWin(true));
+btnViewReview.addEventListener('click', () => { phase = 'review'; renderPhase(); });
+btnSummaryBack.addEventListener('click', () => { phase = 'write'; renderPhase(); });
+
+btnCompare.addEventListener('click', () => {
+  work[idx].compared = true;
+  saveSession();
+  hide(btnCompare);
+  show(exampleBlock);
+  if (mode !== 'review') show(btnNext);
+  stateReview.scrollTo({top: exampleBlock.offsetTop - 8, behavior:'smooth'});
+});
+
+btnEdit.addEventListener('click', () => {
+  notes.readOnly = false;
+  work[idx].saved = false;
+  savedFlag.classList.remove('on');
+  saveBtn.classList.remove('hide');
+  saveBtn.disabled = notes.value.trim().length === 0;
+  status.textContent = '';
+  phase = 'write';
+  beganWriting = true;
+  saveSession();
+  renderPhase();
+  notes.focus();
+  notes.setSelectionRange(notes.value.length, notes.value.length);
+});
+
+btnNext.addEventListener('click', () => {
+  if (idx < 2){
+    loadProspect(idx + 1, { resetWindow:true });
+  } else {
+    phase = 'done';
+    saveSession();
+    renderPhase();
+    openWin();
+  }
+});
+
+/* ---------- review mode ---------- */
+function enterReviewMode(){
+  mode = 'review';
+  show(nav);
+  loadProspect(0, { phase:'review', keepOpen:true });
+  saveSession();
+  openWin();
+}
+btnReviewScen.addEventListener('click', enterReviewMode);
+
+navBtns.forEach(b => b.addEventListener('click', () => {
+  const i = Number(b.dataset.i);
+  const wasOpen = win.classList.contains('open');
+  loadProspect(i, { phase:'review', keepOpen:wasOpen });
+  saveSession();
+  if (wasOpen) openWin();
+}));
+
+/* ---------- restart ---------- */
+function askRestart(){
+  returnPhase = phase;
+  phase = 'confirm';
+  renderPhase();
+  openWin();
+}
+btnRestartAsk.addEventListener('click', askRestart);
+btnNavRestart.addEventListener('click', askRestart);
+
+btnCancelRestart.addEventListener('click', () => {
+  phase = (returnPhase === 'confirm') ? 'done' : returnPhase;
+  renderPhase();
+});
+
+btnConfirmRestart.addEventListener('click', () => {
+  clearSession();
+  work = PROSPECTS.map(() => ({ text:'', saved:false, compared:false }));
+  mode = 'practice';
+  hide(nav);
+  hide(exampleBlock);
+  fab.classList.add('cue');
+  fabSub.textContent = 'Start here';
+  loadProspect(0, { resetWindow:true });
+  closeWin(false);
+  fabSub.textContent = 'Start here';
+  saveSession();
+});
+
+/* ===================== simulated Funnel chrome ===================== */
+/* Visual fidelity is unchanged; these controls simply stop being click or
+   keyboard targets so learners never hit a dead end. */
+[ '.fn-top', '.fn-nav', '.fn-optionsrow', '.gc-btns', '.gc-name', '.gc-contact',
+  '.gc-addppl', '.gc-temp', '.pref-row', '.act-cards', '.comm-card'
+].forEach(sel => {
+  document.querySelectorAll(sel).forEach(el => {
+    el.classList.add('sim');
+    el.querySelectorAll('a,button,input,select,textarea,[tabindex]').forEach(f => {
+      f.setAttribute('tabindex', '-1');
+      if (f.tagName === 'INPUT' || f.tagName === 'TEXTAREA') f.readOnly = true;
+    });
+  });
+});
+
+/* ===================== start ===================== */
+(function start(){
+  const saved = readSession();
+  if (!saved){ loadProspect(0, { silent:true }); return; }
+
+  work = saved.work.map(w => ({
+    text: typeof w.text === 'string' ? w.text : '',
+    saved: !!w.saved,
+    compared: !!w.compared,
+    savedAt: w.savedAt || ''
+  }));
+  mode  = (saved.mode === 'review') ? 'review' : 'practice';
+  const i = (saved.idx === 1 || saved.idx === 2) ? saved.idx : 0;
+  let ph  = saved.phase;
+  if (ph === 'confirm') ph = 'done';                     // never restore mid-confirmation
+  if (['write','review','done'].indexOf(ph) === -1) ph = 'write';
+  if (ph === 'review' && !work[i].saved) ph = 'write';   // notes must be saved to be in review
+
+  if (mode === 'review') show(nav);
+  loadProspect(i, { phase: ph, silent:true });            // popup restores closed
+  if (work.some(w => w.text.length) || mode === 'review' || ph !== 'write'){
+    fab.classList.remove('cue');
+    fabSub.textContent = 'Prospect ' + (i + 1) + ' of 3';
+  }
+})();
+</script>
+</body>
+</html>
